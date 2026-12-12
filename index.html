@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LC联合工作室 · 官方网站 | 星海：生态战略沙盒</title>
+  <meta name="description" content="LC联合工作室官方网站。代表作《星海：生态战略沙盒》：星球工业建设、舰船模块自由搭配、文明历史自主演化。自由驾驶战舰、无限改装、登舰夺船、采矿建厂、殖民建国。" />
+  <link rel="icon" href="./assets/icon.jpg" />
+  <style>
+    :root {
+      --paper: #f4f3ea;
+      --paper-card: #fbfaf4;
+      --ink: #202b24;
+      --muted: #5a6b60;
+      --jade: #284b3a;
+      --jade-light: #49735f;
+      --line: #d8d5c8;
+      --accent-soft: #e6ede7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(244, 243, 234, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--jade);
+      letter-spacing: 0.03em;
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--jade); }
+    .hero {
+      padding: 36px 0 28px;
+    }
+    .hero-card {
+      background: var(--paper-card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(32, 43, 36, 0.06);
+    }
+    .hero-cover {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      background: #e5e8df;
+    }
+    .hero-body {
+      padding: 28px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--jade);
+      font-weight: 600;
+      border: 1px solid #c9d8cd;
+    }
+    h1 {
+      font-size: clamp(26px, 4vw, 36px);
+      color: var(--jade);
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+    .lead {
+      font-size: 16px;
+      color: var(--ink);
+      margin-bottom: 22px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--jade);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--jade);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--jade-light); border-color: var(--jade-light); }
+    .btn-outline {
+      background: transparent;
+      color: var(--jade);
+    }
+    .btn-outline:hover { background: var(--accent-soft); }
+    section {
+      padding: 26px 0;
+    }
+    .section-title {
+      font-size: 21px;
+      color: var(--jade);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--line);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: var(--paper-card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .card h3 {
+      font-size: 16px;
+      color: var(--jade);
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .shots img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      display: block;
+      box-shadow: 0 6px 18px rgba(32, 43, 36, 0.05);
+    }
+    .studio-box {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+    }
+    .kv-list {
+      list-style: none;
+      font-size: 14px;
+    }
+    .kv-list li {
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .kv-list li:last-child { border-bottom: none; }
+    .kv-label { color: var(--muted); }
+    .kv-val { font-weight: 600; color: var(--ink); text-align: right; }
+    footer {
+      margin-top: 24px;
+      padding: 26px 0 40px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    footer a { color: var(--jade); text-decoration: underline; }
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .grid-3, .shots, .studio-box { grid-template-columns: 1fr; }
+      .hero-body { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <img src="./assets/icon.jpg" alt="LC联合工作室" />
+        <span>LC联合工作室 · LC United Studio</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#game">代表作</a>
+        <a href="#features">核心玩法</a>
+        <a href="#screenshots">实机画面</a>
+        <a href="#studio">关于我们</a>
+        <a href="#contact">联系与合规</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="game" class="hero">
+      <div class="hero-card">
+        <img class="hero-cover" src="./assets/cover.jpg" alt="星海：生态战略沙盒" />
+        <div class="hero-body">
+          <div class="badge-row">
+            <span class="badge">当前版本 v2.24.1</span>
+            <span class="badge">单机 · 无内购</span>
+            <span class="badge">策略 / 模拟 / 太空沙盒</span>
+          </div>
+          <h1>星海：生态战略沙盒</h1>
+          <p class="lead">
+            星球工业建设、舰船模块自由搭配、文明历史自主演化。你可以自由驾驶战舰、无限改装、登舰夺船、采矿建厂、殖民建国！
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://cmrpcmr1-boop.github.io/gemini-prism-colossus/2d/" target="_blank" rel="noopener">立即在线试玩（2D 网页版）</a>
+            <a class="btn btn-outline" href="https://github.com/cmrpcmr1-boop/gemini-prism-colossus/releases/latest/download/xinghai.apk">下载 Android APK</a>
+            <a class="btn btn-outline" href="https://github.com/cmrpcmr1-boop/gemini-prism-colossus/releases/latest/download/Xinghai-portable.exe">下载 Windows 便携版</a>
+            <a class="btn btn-outline" href="https://cmrpcmr1-boop.github.io/gemini-prism-colossus/" target="_blank" rel="noopener">体验 3D 星海版</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2 class="section-title">核心特色</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>星球工业与殖民建国</h3>
+          <p>在星海之间勘探矿脉、采矿建厂、建设生态与轨道设施，从一颗种子星球逐步发展为跨星系殖民帝国。</p>
+        </div>
+        <div class="card">
+          <h3>自由驾驶与无限改装</h3>
+          <p>亲自驾驶战舰驰骋星域，舰船由可拆卸模块构成——武器、护盾、引擎自由搭配，更能登舰夺船扩充舰队。</p>
+        </div>
+        <div class="card">
+          <h3>文明历史自主演化</h3>
+          <p>宇宙中的 AI 文明拥有独立性格与外交逻辑，会自主探索、结盟、开战或衰亡，并生成属于这局的编年史。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <h2 class="section-title">实机画面</h2>
+      <div class="shots">
+        <img src="./assets/shot1.jpg" alt="星海观测台与舰队协同" loading="lazy" />
+        <img src="./assets/shot2.jpg" alt="自由驾驶战舰" loading="lazy" />
+        <img src="./assets/shot3.jpg" alt="宇宙微缩沙盘" loading="lazy" />
+      </div>
+    </section>
+
+    <section id="studio">
+      <h2 class="section-title">关于 LC联合工作室</h2>
+      <div class="studio-box">
+        <div class="card">
+          <h3>独立游戏研发团队</h3>
+          <p style="margin-bottom: 12px;">
+            LC联合工作室是一支专注于策略模拟与沙盒玩法的 3 人独立游戏开发团队，致力于打造轻量、纯粹、可随时开启的原创单机体验。
+          </p>
+          <ul class="kv-list">
+            <li><span class="kv-label">团队成员</span><span class="kv-val">月岸雪（主创/程序/策划）、泡泡、冷光酱</span></li>
+            <li><span class="kv-label">技术路线</span><span class="kv-val">原生 HTML5 + Canvas 跨端构建</span></li>
+            <li><span class="kv-label">支持平台</span><span class="kv-val">Web / Android / Windows</span></li>
+          </ul>
+        </div>
+        <div id="contact" class="card">
+          <h3>玩家支持与联系</h3>
+          <ul class="kv-list">
+            <li><span class="kv-label">客服电话</span><span class="kv-val">19851097752</span></li>
+            <li><span class="kv-label">客服 QQ</span><span class="kv-val">3261118342</span></li>
+            <li><span class="kv-label">官方 Q 群</span><span class="kv-val">774022014</span></li>
+            <li><span class="kv-label">隐私政策</span><span class="kv-val"><a href="https://cmrpcmr1-boop.github.io/gemini-prism-colossus/privacy.html" target="_blank" rel="noopener">查看《星海》隐私政策</a></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>© 2026 LC联合工作室 (LC United Studio). All Rights Reserved.</span>
+    <span>《星海：生态战略沙盒》· 单机无内购 · <a href="https://cmrpcmr1-boop.github.io/gemini-prism-colossus/privacy.html" target="_blank" rel="noopener">隐私政策</a></span>
+  </footer>
+</body>
+</html>
